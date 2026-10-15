@@ -502,3 +502,85 @@
   stroke: #845B26 !important;
 }
 
+/* ==========================================================================
+   DASHBOARD WELCOME BANNER & COMPACT LABEL STYLES
+   ========================================================================== */
+.dashboard-welcome-banner {
+  background: linear-gradient(135deg, rgba(32, 29, 36, 0.95) 0%, rgba(42, 38, 49, 0.98) 100%);
+  border: 1.5px solid var(--brass);
+  border-radius: var(--radius-md);
+  padding: 1.75rem 2rem;
+  margin-bottom: 2rem;
+  position: relative;
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .dashboard-welcome-banner {
+  background: linear-gradient(135deg, #FFFDF9 0%, #F5ECDD 100%) !important;
+  border-color: #845B26 !important;
+  box-shadow: 0 10px 30px rgba(181, 138, 82, 0.12) !important;
+}
+
+.dashboard-welcome-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.25;
+}
+
+[data-theme="light"] .dashboard-welcome-title {
+  color: #1B181E !important;
+}
+
+/* Reduced Label Width Size & Precision Alignment in Dashboard */
+.dashboard-main .form-label-vintage {
+  font-size: 0.72rem;
+  max-width: fit-content;
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.08em;
+  color: var(--cream-soft);
+}
+
+.dashboard-main .stamp-badge {
+  font-size: 0.68rem;
+  padding: 0.2rem 0.55rem;
+  max-width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dashboard-main .font-mono-tag {
+  font-size: 0.68rem;
+  max-width: fit-content;
+  letter-spacing: 0.08em;
+  color: var(--cream-muted);
+}
+
+.dashboard-main .step-label {
+  font-size: 0.7rem;
+  max-width: 100px;
+  margin: 0 auto;
+  line-height: 1.25;
+}
+
+/* Dark Theme Contrast Improvements for Dashboard */
+.dashboard-main .text-cream-muted {
+  color: #D2C6B6 !important;
+}
+
+.dashboard-main .countdown-label {
+  color: var(--brass-light);
+  font-weight: 700;
+}
+
+.dashboard-sidebar .dashboard-nav-item a {
+  color: #D2C6B6;
+}
+
+.dashboard-sidebar .dashboard-nav-item a:hover {
+  color: var(--cream);
+}
+

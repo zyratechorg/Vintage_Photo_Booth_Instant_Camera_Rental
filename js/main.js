@@ -208,39 +208,61 @@ function initPasswordToggles() {
   });
 }
 
-// Interactive Booth Switcher Logic
+// Interactive Booth Switcher Logic — Expanded 6-Model Collection
 const boothData = {
   classic: {
-    title: "The 1968 Oak Cabin Booth",
+    title: "The 1968 Solid Oak Cabin Booth",
     badge: "Flagship Vintage",
     desc: "A handcrafted solid dark walnut wooden booth equipped with studio-grade flash strobes, internal velvet bench seating, and an authentic lab dye-sublimation print chute. Prints roll out warm in 7.2 seconds.",
-    specs: ["Footprint: 5ft × 4ft", "Capacity: 2–6 Guests", "Unlimited 2×6 or 4×6 Strips", "Studio Flash Strobe", "On-site Butler Attendant"],
+    specs: ["Footprint: 5ft × 4ft Enclosed", "Capacity: 2–6 Guests", "Unlimited 2×6 or 4×6 Lab Strips", "Studio Flash Strobe", "On-site Butler Attendant"],
+    pricing: { day: "$1,450", week: "$6,500", month: "$18,500" },
     image: "images/vintage_wood_booth_1789972666481.jpg",
     packageLink: "packages.html#icon"
   },
-  polaroid: {
-    title: "The Polaroid SX-70 Roaming Bar",
-    badge: "Handheld Keepsake",
-    desc: "A curated roaming or stationary instant photography bar featuring vintage restored Polaroid SX-70 and Instax Wide cameras. Dedicated photo butlers take candid square prints with handwritten guest notes.",
-    specs: ["Roaming or Table Bar", "Instant Square Chem Film", "Embossed Leather Guestbook", "Metallic Archival Pens", "Custom Wooden Display Stand"],
-    image: "images/vintage_polaroid_camera_1789972621400.jpg",
-    packageLink: "instant-camera.html"
-  },
-  digital: {
-    title: "The Brass Aura (Digital + Print)",
+  brass: {
+    title: "The Mid-Century Brass Open-Air Pod",
     badge: "Modern Luxury Hybrid",
-    desc: "Mid-century brass and matte black finish. Combines high-resolution 4K mirrorless camera sensor with retro film color-grading algorithms, instant QR code AirDrop sharing, and instant physical prints.",
-    specs: ["Footprint: 3ft × 3ft Open Air", "Instant QR & SMS Cloud Vault", "AI Analog Film Presets", "Custom Animated GIF & Boomerang", "Unlimited Physical Prints"],
+    desc: "Sleek open-air kiosk clad in antique brushed brass and matte obsidian. Combines high-resolution 4K mirrorless sensor with retro film presets, instant QR AirDrop cloud sharing, and unlimited physical prints.",
+    specs: ["Footprint: 3ft × 3ft Stand", "Up to 15 Guests Per Shot", "Instant QR & SMS Cloud Vault", "AI Analog Film Presets", "Unlimited Physical Prints"],
+    pricing: { day: "$1,150", week: "$5,200", month: "$14,900" },
     image: "IMAGW/pexels-airamdphoto-26733657.jpg",
     packageLink: "packages.html#aura"
   },
   studio: {
-    title: "The 35mm Grain Mini Studio",
+    title: "The 35mm Grain Editorial Mini Studio",
     badge: "Editorial High Fashion",
-    desc: "A full-scale open-air portrait lounge featuring an oversized linen or velvet backdrop, professional beauty dish lighting, and live artistic black & white portraiture with museum-grade fiber prints.",
-    specs: ["Footprint: 8ft × 8ft Lounge", "Heavyweight Velvet / Linen Backdrops", "High-Fashion Beauty Lighting", "Custom Monogram Metal Emboss", "Live Digital Projection Option"],
+    desc: "A full-scale open portrait salon featuring oversized heavyweight Belgian linen or burgundy velvet backdrops, professional 48-inch beauty dish strobe lighting, and live gallery prints.",
+    specs: ["Footprint: 8ft × 8ft Lounge", "Belgian Raw Linen & Velvet", "Fine Art Studio Strobe", "Museum-Grade Fiber Prints", "Live Digital Projection Option"],
+    pricing: { day: "$1,850", week: "$7,900", month: "$22,000" },
     image: "IMAGW/pexels-introspectivedsgn-9271239.jpg",
     packageLink: "booths.html#studio"
+  },
+  polaroid: {
+    title: "The Polaroid SX-70 Roaming Bar",
+    badge: "Handheld Chem Keepsake",
+    desc: "A curated roaming or stationary instant photography bar featuring vintage restored Polaroid SX-70 and Instax Wide cameras with dedicated photo butlers and handwritten notes.",
+    specs: ["Roaming or Tabletop Bar", "Instant Chemical Square Film", "Embossed Leather Guestbook", "Metallic Archival Calligraphy", "Custom Wooden Display Easel"],
+    pricing: { day: "$850", week: "$3,800", month: "$10,500" },
+    image: "images/vintage_polaroid_camera_1789972621400.jpg",
+    packageLink: "instant-camera.html"
+  },
+  glamour: {
+    title: "The Noir Silver Halide Glamour Booth",
+    badge: "1950s Hollywood Noir",
+    desc: "High-contrast black & white gloss photography with specialized optic beauty diffusion. Produces timeless Hollywood postcard portraits on archival pearl-finish paper.",
+    specs: ["Footprint: 4ft × 4ft Studio", "Kardashian-Style Noir Finish", "High-Gloss 4×6 Card Prints", "Instant Magnetic Framing", "Cloud Vault SMS Delivery"],
+    pricing: { day: "$1,350", week: "$5,900", month: "$16,800" },
+    image: "IMAGW/pexels-brahollari-35521114.jpg",
+    packageLink: "packages.html#glam"
+  },
+  caravan: {
+    title: "The Parisian Teardrop Caravan Salon",
+    badge: "Mobile Vintage Coach",
+    desc: "A fully restored 1970s teardrop caravan transformed into an intimate mobile photography lounge with velvet seating, brass accents, ambient jazz, and exterior festoon lighting.",
+    specs: ["Walk-in Teardrop Trailer", "Outdoor Lawn & Estate Ready", "Integrated Velvet Salon Bench", "Exterior Festoon Lighting", "Dual Rapid Print Chutes"],
+    pricing: { day: "$2,400", week: "$10,500", month: "$28,000" },
+    image: "IMAGW/arun-prakash-joVw83c01-s-unsplash.jpg",
+    packageLink: "booths.html#caravan"
   }
 };
 
@@ -252,6 +274,9 @@ function initBoothSwitcher() {
   const specsContainer = document.getElementById('boothSpecs');
   const imageEl = document.getElementById('boothImage');
   const linkEl = document.getElementById('boothLink');
+  const priceDayEl = document.getElementById('boothPriceDay');
+  const priceWeekEl = document.getElementById('boothPriceWeek');
+  const priceMonthEl = document.getElementById('boothPriceMonth');
 
   if (!tabBtns.length || !titleEl) return;
 
@@ -272,13 +297,20 @@ function initBoothSwitcher() {
       imageEl.src = data.image;
       if (linkEl) linkEl.href = data.packageLink;
 
+      // Update multi-duration rental pricing
+      if (priceDayEl && data.pricing) priceDayEl.textContent = data.pricing.day;
+      if (priceWeekEl && data.pricing) priceWeekEl.textContent = data.pricing.week;
+      if (priceMonthEl && data.pricing) priceMonthEl.textContent = data.pricing.month;
+
       // Render specs
-      specsContainer.innerHTML = data.specs.map(s => `
-        <div class="spec-pill">
-          <i data-lucide="check" style="width:14px; height:14px; color: var(--brass);"></i>
-          <span>${s}</span>
-        </div>
-      `).join('');
+      if (specsContainer) {
+        specsContainer.innerHTML = data.specs.map(s => `
+          <div class="spec-pill">
+            <i data-lucide="check" style="width:14px; height:14px; color: var(--brass);"></i>
+            <span>${s}</span>
+          </div>
+        `).join('');
+      }
 
       if (window.lucide) window.lucide.createIcons();
       soundEngine.playShutter();

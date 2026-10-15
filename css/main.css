@@ -7,28 +7,28 @@
 @import url('https://fonts.googleapis.com/css2?family=Italiana&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Caveat:wght@600;700&display=swap');
 
 :root {
-  /* Color Palette - Midnight Dark Mode (Default) */
+  /* Color Palette - Midnight Dark Mode (Default) - Enhanced Contrast */
   --midnight: #17151A;
   --midnight-dark: #0F0E11;
   --midnight-surface: #201D24;
   --midnight-elevated: #2A2631;
-  --midnight-border: #383342;
+  --midnight-border: #443E4E;
   
-  --cream: #F4EBDD;
-  --cream-soft: #E9DFD0;
-  --cream-muted: #B8ADA0;
+  --cream: #FAF5ED;
+  --cream-soft: #EDE4D8;
+  --cream-muted: #D2C6B6;
   --cream-dark: #3A353F;
 
-  --cherry: #A63D40;
-  --cherry-hover: #BD474A;
-  --cherry-glow: rgba(166, 61, 64, 0.4);
+  --cherry: #BD474A;
+  --cherry-hover: #D65558;
+  --cherry-glow: rgba(189, 71, 74, 0.45);
 
-  --peach: #D69A83;
-  --peach-light: #E8B6A3;
+  --peach: #E4A792;
+  --peach-light: #F2C4B5;
 
-  --brass: #B58A52;
-  --brass-light: #D4A86E;
-  --brass-glow: rgba(181, 138, 82, 0.35);
+  --brass: #CFA46B;
+  --brass-light: #E8C38E;
+  --brass-glow: rgba(207, 164, 107, 0.38);
 
   /* Typography */
   --font-display: 'Playfair Display', Georgia, serif;
@@ -833,17 +833,17 @@ h1, h2, h3, h4, .font-display {
    ========================================================================== */
 .hero-vintage {
   position: relative;
-  min-height: 95vh;
+  min-height: 92vh;
   display: flex;
   align-items: center;
-  padding-top: 7rem;
-  padding-bottom: 4rem;
+  padding-top: 8.5rem;
+  padding-bottom: 4.5rem;
   overflow: hidden;
-  background: radial-gradient(circle at 75% 30%, rgba(181, 138, 82, 0.14) 0%, rgba(23, 21, 26, 1) 75%);
+  background: radial-gradient(circle at 50% 28%, rgba(207, 164, 107, 0.16) 0%, rgba(23, 21, 26, 1) 75%);
 }
 
 [data-theme="light"] .hero-vintage {
-  background: radial-gradient(circle at 75% 30%, rgba(181, 138, 82, 0.15) 0%, #FAF6EE 75%);
+  background: radial-gradient(circle at 50% 28%, rgba(181, 138, 82, 0.15) 0%, #FAF6EE 75%);
 }
 
 /* Non-Homepage Hero Subpage Styles with Rich Photographic Backgrounds */
@@ -1074,12 +1074,12 @@ h1, h2, h3, h4, .font-display {
 }
 
 .hero-giant-title {
-  font-size: clamp(2.8rem, 7vw, 6.2rem);
-  line-height: 0.95;
+  font-size: clamp(2.4rem, 5.5vw, 5.4rem);
+  line-height: 1.02;
   font-weight: 800;
   text-transform: uppercase;
   margin-bottom: 1.5rem;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .hero-giant-title .italic-serif {
@@ -1098,8 +1098,8 @@ h1, h2, h3, h4, .font-display {
 
 .hero-lead-text {
   font-size: 1.15rem;
-  color: var(--cream-muted);
-  max-width: 520px;
+  color: #DDD2C4;
+  max-width: 680px;
   margin-bottom: 2rem;
   line-height: 1.7;
 }
@@ -1790,11 +1790,11 @@ img {
 }
 
 .form-control-vintage::placeholder {
-  color: rgba(244, 235, 221, 0.4);
+  color: rgba(250, 245, 237, 0.65);
 }
 
 [data-theme="light"] .form-control-vintage::placeholder {
-  color: rgba(27, 24, 30, 0.4);
+  color: rgba(27, 24, 30, 0.55);
 }
 
 /* Native Date Picker Calendar Icon Contrast Fix */
@@ -2088,10 +2088,129 @@ p, .text-cream-muted, .text-cream-soft {
 }
 
 /* ==========================================================================
-   BREAKPOINTS: 1024PX (STRICT LOGO + HAMBURGER ONLY ON TABLET & MOBILE)
+   BREAKPOINTS: 1024PX RESPONSIVENESS & NAVBAR EQUALIZATION
+   Guarantees zero wrapping, perfect alignment, and zero overlap at 1024px
    ========================================================================== */
-@media (max-width: 1024px) {
-  /* Navbar flex alignment: Logo Left, Hamburger Right */
+@media (min-width: 992px) and (max-width: 1240px) {
+  .site-header {
+    padding: 0.55rem 0 !important;
+    background: rgba(23, 21, 26, 0.98) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(244, 235, 221, 0.08);
+  }
+
+  [data-theme="light"] .site-header {
+    background: rgba(250, 246, 238, 0.98) !important;
+    border-bottom: 1px solid rgba(27, 24, 30, 0.08) !important;
+  }
+
+  .site-header .container-fluid {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  .site-header nav.navbar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+  }
+
+  .navbar-brand-logo {
+    gap: 0.5rem !important;
+    flex-shrink: 0 !important;
+  }
+
+  .brand-icon-seal {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .brand-name {
+    font-size: 1.15rem !important;
+    letter-spacing: 0.08em !important;
+  }
+
+  .navbar-collapse {
+    display: flex !important;
+    flex-basis: auto !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.15rem !important;
+    margin: 0 auto !important;
+    flex-wrap: nowrap !important;
+  }
+
+  .nav-link-vintage {
+    font-size: 0.78rem !important;
+    padding: 0.35rem 0.45rem !important;
+    letter-spacing: 0.01em !important;
+    white-space: nowrap !important;
+  }
+
+  .audio-toggle-btn {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  .audio-toggle-btn svg,
+  .audio-toggle-btn i {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  .site-header .btn-vintage-brass,
+  .btn-vintage-brass.d-none.d-xl-inline-flex {
+    display: inline-flex !important;
+    font-size: 0.72rem !important;
+    padding: 0.4rem 0.65rem !important;
+    gap: 0.35rem !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .site-header .btn-vintage-brass span {
+    font-size: 0.72rem !important;
+  }
+
+  .navbar-toggler {
+    display: none !important;
+  }
+
+  /* Prevent hero image overlap at 1024px */
+  .hero-vintage {
+    padding-top: 8.5rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  .hero-vintage .polaroid-frame.position-absolute {
+    top: -15px !important;
+    left: -15px !important;
+    width: 160px !important;
+  }
+
+  .hero-vintage .card-vintage {
+    max-width: 360px !important;
+  }
+}
+
+@media (max-width: 991px) {
+  /* Navbar flex alignment on mobile & tablet: Logo Left, Hamburger Right */
   .site-header nav.navbar {
     display: flex !important;
     flex-wrap: wrap !important;
@@ -2110,8 +2229,8 @@ p, .text-cream-muted, .text-cream-soft {
     align-items: center !important;
     justify-content: center !important;
     padding: 0.5rem !important;
-    width: 44px !important;
-    height: 44px !important;
+    width: 42px !important;
+    height: 42px !important;
     border-radius: var(--radius-sm) !important;
     background: rgba(244, 235, 221, 0.08) !important;
     border: 1px solid rgba(244, 235, 221, 0.2) !important;
@@ -2125,7 +2244,6 @@ p, .text-cream-muted, .text-cream-soft {
     box-shadow: 0 0 0 2px var(--brass) !important;
   }
 
-  /* Completely collapse everything else inside the dropdown */
   .navbar-collapse:not(.show) {
     display: none !important;
   }
@@ -2135,7 +2253,7 @@ p, .text-cream-muted, .text-cream-soft {
     display: block !important;
     width: 100% !important;
     background: var(--midnight-surface);
-    border: 1px solid rgba(181, 138, 82, 0.35);
+    border: 1px solid rgba(207, 164, 107, 0.35);
     border-radius: var(--radius-md);
     padding: 1.5rem 1.25rem;
     margin-top: 0.85rem;
@@ -2163,7 +2281,6 @@ p, .text-cream-muted, .text-cream-soft {
     display: none;
   }
 
-  /* Control toggles inside hamburger dropdown */
   .navbar-collapse .d-flex.align-items-center.gap-2 {
     display: flex !important;
     justify-content: center !important;
@@ -2179,7 +2296,7 @@ p, .text-cream-muted, .text-cream-soft {
   }
 
   .site-header {
-    background: rgba(23, 21, 26, 0.96);
+    background: rgba(23, 21, 26, 0.98);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(244, 235, 221, 0.08);
@@ -2187,7 +2304,7 @@ p, .text-cream-muted, .text-cream-soft {
   }
 
   [data-theme="light"] .site-header {
-    background: rgba(250, 246, 238, 0.96) !important;
+    background: rgba(250, 246, 238, 0.98) !important;
     border-bottom: 1px solid rgba(27, 24, 30, 0.08) !important;
   }
 
@@ -2213,47 +2330,94 @@ p, .text-cream-muted, .text-cream-soft {
     color: #1B181E !important;
   }
 
-  /* Grid adaptations for 1024px */
-  .row.g-4 > .col-lg-3,
-  .row.g-4 > .col-lg-4 {
-    flex: 0 0 50%;
-    max-width: 50%;
-  }
-
-  /* Interactive booth panel */
-  .booth-display-panel {
-    padding: 1.75rem !important;
-  }
-
-  .booth-display-panel .row.g-5 {
-    --bs-gutter-y: 2rem;
-  }
-
-  /* Quote estimator */
-  #quoteEstimator .card-vintage {
-    margin-top: 1rem;
+  .hero-vintage {
+    padding-top: 7.5rem !important;
   }
 }
 
-/* Above 1024px: Full Desktop Navbar */
-@media (min-width: 1025px) {
-  .navbar-toggler {
-    display: none !important;
-  }
+/* ==========================================================================
+   RENTAL PRICING MULTI-DURATION CARDS & GRIDS (1 DAY / 1 WEEK / 1 MONTH)
+   ========================================================================== */
+.rental-pricing-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  background: var(--midnight);
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(207, 164, 107, 0.25);
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+}
 
-  .navbar-collapse {
-    display: flex !important;
-    flex-basis: auto !important;
-    background: transparent !important;
-    border: none !important;
-    padding: 0 !important;
-    box-shadow: none !important;
-  }
+.rental-pricing-col {
+  text-align: center;
+  padding: 0.5rem 0.35rem;
+  border-radius: var(--radius-sm);
+  background: var(--midnight-surface);
+  border: 1px solid rgba(244, 235, 221, 0.08);
+  transition: all var(--trans-smooth);
+}
 
-  .navbar-nav {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
+.rental-pricing-col:hover,
+.rental-pricing-col.featured {
+  background: rgba(207, 164, 107, 0.12);
+  border-color: var(--brass);
+}
+
+.rental-pricing-col .duration-title {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cream-muted);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.rental-pricing-col .price-number {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--cream);
+  line-height: 1;
+}
+
+.rental-pricing-col .price-sub {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--brass-light);
+  display: block;
+  margin-top: 0.25rem;
+}
+
+[data-theme="light"] .rental-pricing-row {
+  background: #EDE3D2 !important;
+  border-color: rgba(142, 104, 56, 0.3) !important;
+}
+
+[data-theme="light"] .rental-pricing-col {
+  background: #FAF6EE !important;
+  border-color: rgba(27, 24, 30, 0.1) !important;
+}
+
+[data-theme="light"] .rental-pricing-col .duration-title {
+  color: #5C5449 !important;
+}
+
+[data-theme="light"] .rental-pricing-col .price-number {
+  color: #1B181E !important;
+}
+
+[data-theme="light"] .rental-pricing-col .price-sub {
+  color: #845B26 !important;
+}
+
+@media (max-width: 576px) {
+  .rental-pricing-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
   }
 }
 
