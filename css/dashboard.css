@@ -8,7 +8,7 @@
   min-height: 100vh;
   background-color: var(--midnight-dark);
   color: var(--cream);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Sidebar */
@@ -23,7 +23,7 @@
   top: 0;
   height: 100vh;
   overflow-y: auto;
-  z-index: 100;
+  z-index: 1020;
 }
 
 .dashboard-brand {
@@ -113,7 +113,7 @@
   justify-content: space-between;
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1010;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
@@ -124,7 +124,7 @@
   padding: clamp(1.25rem, 3vw, 2.5rem);
   flex: 1;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @media (max-width: 1024px) {
@@ -135,27 +135,45 @@
   .dashboard-sidebar { 
     width: 100%; 
     height: auto; 
-    position: relative; 
+    position: sticky; 
+    top: 0;
+    z-index: 1030;
     border-right: none;
     border-bottom: 1px solid rgba(244, 235, 221, 0.08);
+    background-color: var(--midnight);
+  }
+  .dashboard-brand {
+    padding: 0.75rem 1.25rem;
   }
   .dashboard-nav-list {
     flex-direction: row;
-    flex-wrap: wrap;
-    padding: 0.75rem 1rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 0.5rem 1rem;
     gap: 0.5rem;
+  }
+  .dashboard-nav-list::-webkit-scrollbar {
+    display: none;
+  }
+  .dashboard-nav-item {
+    flex-shrink: 0;
   }
   .dashboard-nav-item a {
     padding: 0.5rem 0.85rem;
     font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  .dashboard-sidebar .px-3.py-2 {
+    display: none;
   }
   .dashboard-topbar { 
-    padding: 1rem 1.25rem;
+    padding: 0.85rem 1.25rem;
     flex-wrap: wrap;
-    gap: 1rem;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    gap: 0.75rem;
+    position: relative;
+    z-index: 1010;
   }
   .dashboard-user-profile {
     display: none;
@@ -406,13 +424,150 @@
 }
 
 @media (max-width: 576px) {
-  .dashboard-topbar h1 {
-    font-size: 1.25rem !important;
+  .dashboard-topbar {
+    padding: 0.75rem 1rem !important;
+    gap: 0.65rem !important;
   }
-  .invoice-paper::after {
+
+  .dashboard-topbar h1 {
+    font-size: 1.15rem !important;
+  }
+
+  .dashboard-topbar > div:last-child {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+    gap: 0.4rem !important;
+  }
+
+  .dashboard-topbar .btn-vintage-outline {
+    font-size: 0.72rem !important;
+    padding: 0.35rem 0.6rem !important;
+    margin-left: auto !important;
+  }
+
+  /* Welcome Banner: Button & Date Alignment (Mobile 360) */
+  .dashboard-welcome-banner {
+    padding: 1.25rem 1rem !important;
+  }
+
+  .dashboard-welcome-banner .col-lg-4 {
+    width: 100% !important;
+    margin-top: 1rem !important;
+  }
+
+  .dashboard-welcome-banner .col-lg-4 .d-inline-flex {
+    display: flex !important;
+    width: 100% !important;
+    align-items: stretch !important;
+  }
+
+  .dashboard-welcome-banner .col-lg-4 .d-inline-flex > div:first-child {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .dashboard-welcome-banner .welcome-action-buttons,
+  .dashboard-welcome-banner .col-lg-4 .d-flex.gap-2 {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.5rem !important;
+  }
+
+  .dashboard-welcome-banner .welcome-action-buttons .btn,
+  .dashboard-welcome-banner .col-lg-4 .d-flex.gap-2 .btn {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 0.65rem 1rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Overview Tab: Buttons One by One (Mobile 360) */
+  #overviewTab .overview-action-buttons,
+  #overviewTab .card-vintage .mt-4.d-flex,
+  #overviewTab .card-vintage .d-flex.flex-wrap.gap-2 {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.6rem !important;
+  }
+
+  #overviewTab .overview-action-buttons .btn,
+  #overviewTab .card-vintage .mt-4.d-flex .btn,
+  #overviewTab .card-vintage .d-flex.flex-wrap.gap-2 .btn {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 0.65rem 0.85rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Countdown Box on Mobile 360 */
+  .countdown-box {
+    padding: 0.75rem 0.4rem !important;
+    gap: 0.35rem !important;
+  }
+
+  .countdown-digit {
+    font-size: 1.45rem !important;
+  }
+
+  .countdown-label {
+    font-size: 0.62rem !important;
+  }
+
+  /* Invoices & Payments Tab: Buttons One by One (Mobile 360) */
+  #invoicesTab .invoice-paper {
+    padding: 1.25rem 0.85rem !important;
+  }
+
+  #invoicesTab .invoice-paper::after {
     top: 15px;
     right: 15px;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+  }
+
+  #invoicesTab .invoice-action-buttons,
+  #invoicesTab .invoice-paper .d-flex.justify-content-between.align-items-center.pt-3.border-top {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
+    width: 100% !important;
+  }
+
+  #invoicesTab .invoice-action-buttons .btn,
+  #invoicesTab .invoice-paper .d-flex.justify-content-between.align-items-center.pt-3.border-top .btn {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 0.7rem 1rem !important;
+    font-size: 0.82rem !important;
+  }
+
+  /* Guest Vault Tab: Full Width Button on Mobile 360 */
+  #vaultTab .vault-action-buttons,
+  #vaultTab .d-flex.gap-2,
+  #downloadAllScansBtn {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 0.65rem 1rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  #vaultTab .photo-meta {
+    font-size: 0.68rem !important;
   }
 }
 
